@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Alexandria", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #0c1018;
+  --color-navy: #11206a;
+  --color-blue: #3c67ff;
+  --color-lime: #d8f844;
+  --color-paper: #f9fbfe;
+  --color-mist: #eef2fb;
+  --color-muted: #5b6475;
+  --color-line: #e3e8f2;
+  --color-wa: #25d366;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { @apply bg-lime text-ink; }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
+}
+
+@utility container-x {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+
+@utility road-dashes {
+  background: repeating-linear-gradient(90deg, var(--color-lime) 0 64px, transparent 64px 128px);
+}
+
+/* أرقام بحجم ثابت (ساعات، هاتف، نقاط) */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* إطار داخلي بحال صفيحة الترقيم */
+@utility plate-ring {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    pointer-events: none;
+  }
+}
+
+/* طرف مقصوص (لوحة إشارة) */
+@utility sign-cut {
+  clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 20px);
+}
+
+/* خطوط مائلة تحذيرية — اللون كيجي من currentColor */
+@utility hazard {
+  background-image: repeating-linear-gradient(-45deg, currentColor 0 8px, transparent 8px 16px);
+}
+
+/* حبيبات الإسفلت */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@utility halftone {
+  background-image: radial-gradient(color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}

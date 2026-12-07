@@ -1,0 +1,142 @@
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
+import logo from "../assets/logo-white.webp";
+import { WaButton } from "./ui";
+
+const links = [
+  ["#services", "الخدمات"],
+  ["#steps", "المراحل"],
+  ["#packs", "العروض"],
+  ["#quiz", "اختبر راسك"],
+  ["#location", "فين كاينين"],
+];
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const { scrollY, scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 30));
+
+  useEffect(() => {
+    const ids = links.map(([href]) => href.slice(1));
+    const onScroll = () => {
+      if (window.scrollY < 120) {
+        setActive("");
+        return;
+      }
+      let current = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = `#${id}`;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <motion.header
+      initial={{ y: -90 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="fixed inset-x-0 top-0 z-50"
+    >
+      <div className={`transition-colors duration-300 ${scrolled || open ? "bg-ink" : "bg-transparent"}`}>
+        <div className="container-x flex h-20 items-center justify-between gap-6">
+          <a href="#top" aria-label="مربوح" className="shrink-0">
+            <img src={logo} alt="مربوح – مؤسسة تعليم السياقة" className="h-9 w-auto md:h-10" />
+          </a>
+
+          <nav aria-label="القائمة الرئيسية" className="hidden lg:block">
+            <ul className="flex items-center gap-7">
+              {links.map(([href, label], i) => {
+                const isActive = active === href;
+                return (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      aria-current={isActive ? "true" : undefined}
+                      className={`group relative flex items-center gap-2 py-2 text-[15px] font-semibold transition-colors ${
+                        isActive ? "text-lime" : "text-paper/70 hover:text-paper"
+                      }`}
+                    >
+                      <span className={`font-mono text-[10px] tnum transition-colors ${isActive ? "text-lime" : "text-paper/35 group-hover:text-lime"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {label}
+                      <span
+                        className={`absolute inset-x-0 -bottom-0.5 h-[3px] origin-right bg-lime transition-transform duration-300 ${
+                          isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                        }`}
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="hidden lg:block">
+            <WaButton size="sm">احجز دابا</WaButton>
+          </div>
+
+          <button
+            onClick={() => setOpen((o) => !o)}
+            className="grid size-11 place-items-center border-2 border-paper/25 text-paper transition-colors hover:border-lime hover:text-lime lg:hidden"
+            aria-label="القائمة"
+            aria-expanded={open}
+          >
+            <div className="relative h-3.5 w-5">
+              <motion.span animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }} className="absolute top-0 h-0.5 w-5 rounded bg-current" />
+              <motion.span animate={{ opacity: open ? 0 : 1 }} className="absolute top-1.5 h-0.5 w-5 rounded bg-current" />
+              <motion.span animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }} className="absolute top-3 h-0.5 w-5 rounded bg-current" />
+            </div>
+          </button>
+        </div>
+
+        {/* شريط التقدم: خط الطريق */}
+        <div className="h-[3px] bg-paper/10">
+          <motion.div style={{ scaleX: scrollYProgress }} className="h-full origin-right bg-lime" />
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            aria-label="قائمة الموبايل"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden border-t-2 border-paper/10 bg-ink lg:hidden"
+          >
+            <ul className="container-x flex flex-col py-2">
+              {links.map(([href, label], i) => (
+                <motion.li
+                  key={href}
+                  initial={{ x: 24, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.04 * i }}
+                >
+                  <a
+                    onClick={() => setOpen(false)}
+                    href={href}
+                    className="flex items-center gap-3 border-b-2 border-paper/10 py-4 text-lg font-semibold text-paper transition-colors hover:text-lime"
+                  >
+                    <span className="font-mono text-[11px] tnum text-lime/70">{String(i + 1).padStart(2, "0")}</span>
+                    {label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <div className="container-x pb-5 pt-3">
+              <WaButton className="w-full">احجز فواتساب</WaButton>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
+}
