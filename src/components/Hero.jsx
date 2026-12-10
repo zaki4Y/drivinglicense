@@ -217,11 +217,11 @@ export default function Hero() {
           transition={{ duration: 1.6, repeat: Infinity, ease: "linear" }}
           className="road-dashes absolute top-[calc(50%-3px)] h-1.5 w-[200%]"
         />
+        {/* السيارات: وحدة كتجي من اليمين، وحدة من اليسار */}
         <motion.div
-          initial={{ x: "120%" }}
-          animate={{ x: "-120vw" }}
-          transition={{ duration: 9, repeat: Infinity, ease: "linear", repeatDelay: 2 }}
-          className="absolute right-0 top-[calc(50%-17px)] z-10"
+          animate={{ x: [0, -2400] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "linear", reduceMotion: false }}
+          className="absolute right-0 top-[calc(50%-38px)] z-10"
         >
           <svg width="74" height="34" viewBox="0 0 74 34" aria-hidden="true">
             <rect x="2" y="10" width="70" height="16" rx="7" fill="var(--color-blue)" />
@@ -230,6 +230,21 @@ export default function Hero() {
             <circle cx="18" cy="27" r="6" fill="var(--color-ink)" stroke="var(--color-lime)" strokeWidth="2" />
             <circle cx="56" cy="27" r="6" fill="var(--color-ink)" stroke="var(--color-lime)" strokeWidth="2" />
             <rect x="4" y="13" width="5" height="4" rx="1" fill="var(--color-lime)" />
+          </svg>
+        </motion.div>
+
+        <motion.div
+          animate={{ x: [-2400, 0] }}
+          transition={{ duration: 13, repeat: Infinity, ease: "linear", reduceMotion: false }}
+          className="absolute right-0 top-[calc(50%+4px)] z-10"
+        >
+          <svg width="74" height="34" viewBox="0 0 74 34" aria-hidden="true">
+            <rect x="2" y="10" width="70" height="16" rx="7" fill="var(--color-paper)" />
+            <path d="M16 10 L24 2 H48 L58 10Z" fill="var(--color-paper)" />
+            <path d="M22 10 L27 4 H36 V10Z M39 10 V4 H46 L53 10Z" fill="var(--color-ink)" opacity=".55" />
+            <circle cx="18" cy="27" r="6" fill="var(--color-ink)" stroke="var(--color-lime)" strokeWidth="2" />
+            <circle cx="56" cy="27" r="6" fill="var(--color-ink)" stroke="var(--color-lime)" strokeWidth="2" />
+            <rect x="65" y="13" width="5" height="4" rx="1" fill="var(--color-lime)" />
           </svg>
         </motion.div>
       </div>

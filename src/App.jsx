@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import Services from "./components/Services";
 import Steps from "./components/Steps";
 import Why from "./components/Why";
+import Formateurs from "./components/Formateurs";
 import Packs from "./components/Packs";
 import Quiz from "./components/Quiz";
 import Faq from "./components/Faq";
@@ -18,6 +19,7 @@ export default function App() {
         <Services />
         <Steps />
         <Why />
+        <Formateurs />
         <Packs />
         <Quiz />
         <Faq />

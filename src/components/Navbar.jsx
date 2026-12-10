@@ -6,6 +6,7 @@ import { WaButton } from "./ui";
 const links = [
   ["#services", "الخدمات"],
   ["#steps", "المراحل"],
+  ["#formateurs", "الأساتذة"],
   ["#packs", "العروض"],
   ["#quiz", "اختبر راسك"],
   ["#location", "فين كاينين"],
@@ -51,7 +52,7 @@ export default function Navbar() {
           </a>
 
           <nav aria-label="القائمة الرئيسية" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-5 xl:gap-6">
               {links.map(([href, label], i) => {
                 const isActive = active === href;
                 return (
