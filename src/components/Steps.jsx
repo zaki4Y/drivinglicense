@@ -1,16 +1,11 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { SectionHead, fadeUp, stagger } from "./ui";
-
-const steps = [
-  ["التسجيل والملف", "كتجي للوكالة، كنشرحو ليك الوثائق اللازمة وكنكملو الملف معاك."],
-  ["الدروس النظرية", "قانون السير، الإشارات، والأولوية، مع تمارين على شكل الامتحان."],
-  ["الامتحان النظري", "كتدوز الامتحان وانت واجد ومتمرن على نوع الأسئلة."],
-  ["الدروس التطبيقية", "من أول تشغيل للمحرك حتى السياقة فالزحام والركن."],
-  ["الامتحان والرخصة", "كنحضروك لمسار الامتحان التطبيقي وكنكونو معاك نهار الامتحان."],
-];
+import { useLang } from "../i18n";
 
 export default function Steps() {
+  const { t, isAr } = useLang();
+  const steps = t("steps.items");
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
   const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -24,14 +19,17 @@ export default function Steps() {
         <SectionHead
           dark
           n="02"
-          label="الطريق نحو الرخصة"
-          title="خمس مراحل واضحة"
-          lead="ماكاين لا تعقيد لا مفاجآت. كنتكلفو بالملف ديالك ونتبعوك حتى تخرج بالرخصة."
+          label={t("steps.label")}
+          title={t("steps.title")}
+          lead={t("steps.lead")}
         />
 
         <div ref={ref} className="relative mt-16">
           <div className="absolute inset-x-0 top-8 hidden h-0.5 bg-paper/12 lg:block" />
-          <motion.div style={{ scaleX }} className="absolute inset-x-0 top-8 hidden h-0.5 origin-right bg-lime lg:block" />
+          <motion.div
+            style={{ scaleX }}
+            className={`absolute inset-x-0 top-8 hidden h-0.5 bg-lime lg:block ${isAr ? "origin-right" : "origin-left"}`}
+          />
 
           <motion.ol
             variants={stagger(0.11)}
@@ -40,13 +38,13 @@ export default function Steps() {
             viewport={{ once: true, amount: 0.2 }}
             className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6"
           >
-            {steps.map(([t, d], i) => (
-              <motion.li key={t} variants={fadeUp} className="relative">
+            {steps.map((s, i) => (
+              <motion.li key={s.title} variants={fadeUp} className="relative">
                 <div className="relative z-10 mb-6 grid size-16 place-items-center border-2 border-lime bg-ink font-mono text-xl font-semibold text-lime tnum">
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <h3 className="mb-2 text-lg font-bold">{t}</h3>
-                <p className="text-sm leading-relaxed text-paper/60">{d}</p>
+                <h3 className="mb-2 text-lg font-bold">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-paper/60">{s.text}</p>
               </motion.li>
             ))}
           </motion.ol>

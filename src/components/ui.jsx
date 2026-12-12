@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
-import { WA_DEFAULT } from "../config";
+import { waLink } from "../config";
+import { useLang } from "../i18n";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -71,7 +72,9 @@ export function WaIcon({ className = "size-5" }) {
   );
 }
 
-export function WaButton({ href = WA_DEFAULT, children = "احجز فواتساب", variant = "lime", size = "md", className = "" }) {
+export function WaButton({ href, children, variant = "lime", size = "md", className = "" }) {
+  const { t } = useLang();
+  const to = href || waLink(t("wa.default"));
   const styles = {
     lime: "border-ink bg-lime text-ink shadow-[5px_5px_0_0_var(--color-ink)] hover:shadow-[7px_7px_0_0_var(--color-ink)]",
     wa: "border-ink bg-wa text-white shadow-[5px_5px_0_0_var(--color-ink)] hover:shadow-[7px_7px_0_0_var(--color-ink)]",
@@ -83,7 +86,7 @@ export function WaButton({ href = WA_DEFAULT, children = "احجز فواتسا�
   };
   return (
     <motion.a
-      href={href}
+      href={to}
       target="_blank"
       rel="noopener noreferrer"
       whileHover={{ x: -2, y: -2 }}
@@ -91,7 +94,7 @@ export function WaButton({ href = WA_DEFAULT, children = "احجز فواتسا�
       className={`inline-flex items-center justify-center gap-2.5 rounded-[10px] border-2 font-bold transition-shadow ${styles[variant]} ${sizes[size]} ${className}`}
     >
       <WaIcon />
-      {children}
+      {children ?? t("common.book")}
     </motion.a>
   );
 }

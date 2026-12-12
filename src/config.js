@@ -1,12 +1,13 @@
 // =============================================================
 //  كل المعلومات ديال المدرسة هنا. بدل غير هاد الملف.
+//  النصوص فيها { ar, fr } — بدل الجوج بجوج.
 // =============================================================
 
 import moniteur from "./assets/Jpeg/moniteur.jpeg";
 
 export const SITE = {
   name: "مربوح",
-  fullName: "مؤسسة مربوح لتعليم السياقة",
+  fullName: { ar: "مؤسسة مربوح لتعليم السياقة", fr: "Auto-école Marbouh" },
 
   // رقم الواتساب: بـ 212 من القدام، بلا الصفر وبلا فراغات
   whatsapp: "212668265099",
@@ -15,15 +16,15 @@ export const SITE = {
   phoneDisplay: "06 68 26 50 99",
   phoneLink: "+212668265099",
 
-  address: "حي الرحمة، الدار البيضاء",
+  address: { ar: "حي الرحمة، الدار البيضاء", fr: "Quartier Rahma, Casablanca" },
   // الكلمات اللي كتقلب بيها ڭوڭل على البلاصة (الأحسن: اسم المدرسة كيف كاين فالخرائط)
   mapQuery: "Auto Ecole Omar Marbouh, Rahma, Casablanca",
 
   // أوقات العمل: هادو غير مثال، بدلهم بالأوقات الحقيقية
   hours: [
-    { day: "الإثنين – الجمعة", time: "09:00 – 19:00" },
-    { day: "السبت", time: "09:00 – 14:00" },
-    { day: "الأحد", time: "مغلق" },
+    { day: { ar: "الإثنين – الجمعة", fr: "Lundi – Vendredi" }, time: { ar: "09:00 – 19:00", fr: "09:00 – 19:00" } },
+    { day: { ar: "السبت", fr: "Samedi" }, time: { ar: "09:00 – 14:00", fr: "09:00 – 14:00" } },
+    { day: { ar: "الأحد", fr: "Dimanche" }, time: { ar: "مغلق", fr: "Fermé" } },
   ],
 
   facebook: "https://www.facebook.com/Auto.Ecole.Omar.marbouh/",
@@ -34,28 +35,37 @@ export const SITE = {
 export const PACKS = [
   {
     id: "basic",
-    name: "الأساسي",
-    sub: "رخصة B – الضروري باش تنجح",
+    name: { ar: "الأساسي", fr: "Essentiel" },
+    sub: { ar: "رخصة B – الضروري باش تنجح", fr: "Permis B – l'essentiel pour réussir" },
     price: "",
-    unit: "درهم",
-    features: ["الدروس النظرية كاملة", "الدروس التطبيقية الأساسية", "مرافقة فالملف الإداري", "الامتحان النظري والتطبيقي"],
+    unit: { ar: "درهم", fr: "DH" },
+    features: {
+      ar: ["الدروس النظرية كاملة", "الدروس التطبيقية الأساسية", "مرافقة فالملف الإداري", "الامتحان النظري والتطبيقي"],
+      fr: ["Cours théoriques complets", "Leçons de conduite essentielles", "Accompagnement du dossier administratif", "Examen théorique et pratique"],
+    },
   },
   {
     id: "full",
-    name: "الكامل",
-    sub: "رخصة B – تحضير مكثف",
+    name: { ar: "الكامل", fr: "Complet" },
+    sub: { ar: "رخصة B – تحضير مكثف", fr: "Permis B – préparation intensive" },
     price: "",
-    unit: "درهم",
+    unit: { ar: "درهم", fr: "DH" },
     hot: true,
-    features: ["كل ما كاين فالأساسي", "حصص تطبيقية إضافية", "سلاسل تمارين قانون السير", "امتحان تجريبي قبل الرسمي", "الأداء على دفعات"],
+    features: {
+      ar: ["كل ما كاين فالأساسي", "حصص تطبيقية إضافية", "سلاسل تمارين قانون السير", "امتحان تجريبي قبل الرسمي", "الأداء على دفعات"],
+      fr: ["Tout ce que comprend l'Essentiel", "Séances pratiques supplémentaires", "Séries d'exercices du code de la route", "Examen blanc avant l'officiel", "Paiement échelonné"],
+    },
   },
   {
     id: "refresh",
-    name: "التقوية",
-    sub: "للي عندو الرخصة",
+    name: { ar: "التقوية", fr: "Perfectionnement" },
+    sub: { ar: "للي عندو الرخصة", fr: "Pour ceux qui ont déjà le permis" },
     price: "",
-    unit: "درهم / الحصة",
-    features: ["حصص فردية حسب الحاجة", "الركن والمناورات", "السياقة فالطريق السيار", "أوقات مرنة"],
+    unit: { ar: "درهم / الحصة", fr: "DH / séance" },
+    features: {
+      ar: ["حصص فردية حسب الحاجة", "الركن والمناورات", "السياقة فالطريق السيار", "أوقات مرنة"],
+      fr: ["Séances individuelles selon le besoin", "Créneau et manœuvres", "Conduite sur autoroute", "Horaires flexibles"],
+    },
   },
 ];
 
@@ -65,18 +75,20 @@ export const TRAINERS = [
   {
     id: "abdelilah",
     name: "Abdelilah Khattari",
-    role: "مونيتور",
+    role: { ar: "مونيتور", fr: "Moniteur" },
     category: "B, C",
-    years: "عامين",
-    tags: ["الركن والمناورات", "التحضير للامتحان"],
-    bio: "كنرافق المتعلمين من أول حصة حتى الامتحان التطبيقي، بالصبر وبلا ضغط.",
+    years: { ar: "عامين", fr: "2 ans" },
+    tags: {
+      ar: ["الركن والمناورات", "التحضير للامتحان"],
+      fr: ["Créneau et manœuvres", "Préparation à l'examen"],
+    },
+    bio: {
+      ar: "كنرافق المتعلمين من أول حصة حتى الامتحان التطبيقي، بالصبر وبلا ضغط.",
+      fr: "J'accompagne les élèves de la première séance jusqu'à l'examen pratique, avec patience et sans pression.",
+    },
     photo: moniteur,
   },
 ];
 
 export const waLink = (text) =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
-
-export const WA_DEFAULT = waLink(
-  "السلام عليكم، بغيت نحجز ونعرف المعلومات على التسجيل فمؤسسة مربوح."
-);

@@ -2,17 +2,45 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 import logo from "../assets/logo-white.webp";
 import { WaButton } from "./ui";
+import { useLang } from "../i18n";
 
 const links = [
-  ["#services", "الخدمات"],
-  ["#steps", "المراحل"],
-  ["#formateurs", "الأساتذة"],
-  ["#packs", "العروض"],
-  ["#quiz", "اختبر راسك"],
-  ["#location", "فين كاينين"],
+  ["#services", "nav.services"],
+  ["#steps", "nav.steps"],
+  ["#formateurs", "nav.trainers"],
+  ["#packs", "nav.packs"],
+  ["#quiz", "nav.quiz"],
+  ["#location", "nav.location"],
 ];
 
+/* تبديل اللغة: AR | FR */
+export function LangSwitch({ className = "" }) {
+  const { lang, setLang, t } = useLang();
+  return (
+    <div
+      role="group"
+      aria-label={t("nav.langAria")}
+      className={`flex items-center border-2 border-paper/25 ${className}`}
+    >
+      {["ar", "fr"].map((code) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => setLang(code)}
+          aria-pressed={lang === code}
+          className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors ${
+            lang === code ? "bg-lime text-ink" : "text-paper/60 hover:text-paper"
+          }`}
+        >
+          {code}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function Navbar() {
+  const { t, isAr } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -51,27 +79,32 @@ export default function Navbar() {
             <img src={logo} alt="مربوح – مؤسسة تعليم السياقة" className="h-9 w-auto md:h-10" />
           </a>
 
-          <nav aria-label="القائمة الرئيسية" className="hidden lg:block">
-            <ul className="flex items-center gap-5 xl:gap-6">
-              {links.map(([href, label], i) => {
+          <nav aria-label={t("nav.menuAria")} className="hidden lg:block">
+            <ul className={`flex items-center ${isAr ? "gap-5 xl:gap-6" : "gap-3.5 xl:gap-5"}`}>
+              {links.map(([href, key], i) => {
                 const isActive = active === href;
                 return (
                   <li key={href}>
                     <a
                       href={href}
                       aria-current={isActive ? "true" : undefined}
-                      className={`group relative flex items-center gap-2 py-2 text-[15px] font-semibold transition-colors ${
-                        isActive ? "text-lime" : "text-paper/70 hover:text-paper"
-                      }`}
+                      className={`group relative flex items-center gap-2 py-2 font-semibold transition-colors ${
+                        isAr ? "text-[15px]" : "text-[14px] xl:text-[15px]"
+                      } ${isActive ? "text-lime" : "text-paper/70 hover:text-paper"}`}
                     >
-                      <span className={`font-mono text-[10px] tnum transition-colors ${isActive ? "text-lime" : "text-paper/35 group-hover:text-lime"}`}>
+                      {/* فـ FR الكلمات أطول: الأرقام كتبان غير من xl */}
+                      <span
+                        className={`tnum font-mono text-[10px] transition-colors ${
+                          isAr ? "" : "hidden xl:inline"
+                        } ${isActive ? "text-lime" : "text-paper/35 group-hover:text-lime"}`}
+                      >
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      {label}
+                      {t(key)}
                       <span
-                        className={`absolute inset-x-0 -bottom-0.5 h-[3px] origin-right bg-lime transition-transform duration-300 ${
-                          isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                        }`}
+                        className={`absolute inset-x-0 -bottom-0.5 h-[3px] bg-lime transition-transform duration-300 ${
+                          isAr ? "origin-right" : "origin-left"
+                        } ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
                       />
                     </a>
                   </li>
@@ -80,41 +113,45 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          <div className="hidden lg:block">
-            <WaButton size="sm">احجز دابا</WaButton>
+          <div className="hidden items-center gap-3 lg:flex">
+            <LangSwitch />
+            <WaButton size="sm">{t("nav.book")}</WaButton>
           </div>
 
-          <button
-            onClick={() => setOpen((o) => !o)}
-            className="grid size-11 place-items-center border-2 border-paper/25 text-paper transition-colors hover:border-lime hover:text-lime lg:hidden"
-            aria-label="القائمة"
-            aria-expanded={open}
-          >
-            <div className="relative h-3.5 w-5">
-              <motion.span animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }} className="absolute top-0 h-0.5 w-5 rounded bg-current" />
-              <motion.span animate={{ opacity: open ? 0 : 1 }} className="absolute top-1.5 h-0.5 w-5 rounded bg-current" />
-              <motion.span animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }} className="absolute top-3 h-0.5 w-5 rounded bg-current" />
-            </div>
-          </button>
+          <div className="flex items-center gap-3 lg:hidden">
+            <LangSwitch />
+            <button
+              onClick={() => setOpen((o) => !o)}
+              className="grid size-11 place-items-center border-2 border-paper/25 text-paper transition-colors hover:border-lime hover:text-lime"
+              aria-label={t("nav.menu")}
+              aria-expanded={open}
+            >
+              <div className="relative h-3.5 w-5">
+                <motion.span animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }} className="absolute top-0 h-0.5 w-5 rounded bg-current" />
+                <motion.span animate={{ opacity: open ? 0 : 1 }} className="absolute top-1.5 h-0.5 w-5 rounded bg-current" />
+                <motion.span animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }} className="absolute top-3 h-0.5 w-5 rounded bg-current" />
+              </div>
+            </button>
+          </div>
         </div>
 
         {/* شريط التقدم: خط الطريق */}
         <div className="h-[3px] bg-paper/10">
-          <motion.div style={{ scaleX: scrollYProgress }} className="h-full origin-right bg-lime" />
+          <motion.div style={{ scaleX: scrollYProgress }} className={`h-full bg-lime ${isAr ? "origin-right" : "origin-left"}`} />
         </div>
       </div>
 
       <AnimatePresence>
         {open && (
           <motion.nav
-            aria-label="قائمة الموبايل"
+            aria-label={t("nav.mobileMenuAria")}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden border-t-2 border-paper/10 bg-ink lg:hidden"
           >
             <ul className="container-x flex flex-col py-2">
-              {links.map(([href, label], i) => (
+              {links.map(([href, key], i) => (
                 <motion.li
                   key={href}
                   initial={{ x: 24, opacity: 0 }}
@@ -127,13 +164,13 @@ export default function Navbar() {
                     className="flex items-center gap-3 border-b-2 border-paper/10 py-4 text-lg font-semibold text-paper transition-colors hover:text-lime"
                   >
                     <span className="font-mono text-[11px] tnum text-lime/70">{String(i + 1).padStart(2, "0")}</span>
-                    {label}
+                    {t(key)}
                   </a>
                 </motion.li>
               ))}
             </ul>
             <div className="container-x pb-5 pt-3">
-              <WaButton className="w-full">احجز فواتساب</WaButton>
+              <WaButton className="w-full">{t("nav.bookWa")}</WaButton>
             </div>
           </motion.nav>
         )}

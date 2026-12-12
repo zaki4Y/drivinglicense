@@ -2,15 +2,13 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import icon from "../assets/icon-navy.webp";
 import { SectionHead, Reveal, Svg, Icon, fadeUp, stagger, WaButton } from "./ui";
+import { useLang } from "../i18n";
 
-const feats = [
-  [Icon.star, "مدربين بخبرة وصبر", "كنتعاملو مع كل متعلم حسب المستوى ديالو، بلا ضغط."],
-  [Icon.cal, "أوقات مرنة", "حصص الصباح، العشية، ونهاية الأسبوع، على حسب الوقت ديالك."],
-  [Icon.car, "سيارات آمنة ومجهزة", "فرامل مزدوجة وصيانة منتظمة باش تتعلم فأمان."],
-  [Icon.pin, "قريبين منك", "فقلب حي الرحمة، ساهل توصل لينا من أي بلاصة فالمنطقة."],
-];
+const icons = [Icon.star, Icon.cal, Icon.car, Icon.pin];
 
 export default function Why() {
+  const { t } = useLang();
+  const feats = t("why.features");
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const rotate = useTransform(scrollYProgress, [0, 1], [-16, 16]);
@@ -29,7 +27,9 @@ export default function Why() {
               </motion.div>
               <div className="absolute inset-x-4 bottom-4 border-2 border-ink bg-navy p-4 text-paper md:inset-x-5 md:bottom-5">
                 <p className="text-[15px] leading-relaxed">
-                  هدفنا واحد: <b className="text-lime">تنجح من أول محاولة</b> وتسوق بثقة طول حياتك.
+                  {t("why.quoteA")}
+                  <b className="text-lime">{t("why.quoteStrong")}</b>
+                  {t("why.quoteB")}
                 </p>
               </div>
             </div>
@@ -37,7 +37,17 @@ export default function Why() {
         </Reveal>
 
         <div>
-          <SectionHead n="03" label="علاش مربوح؟" title={<>كنعلموك تسوق،<br />ماشي غير تنجح</>} />
+          <SectionHead
+            n="03"
+            label={t("why.label")}
+            title={
+              <>
+                {t("why.titleA")}
+                <br />
+                {t("why.titleB")}
+              </>
+            }
+          />
 
           <motion.div
             variants={stagger(0.09)}
@@ -46,26 +56,26 @@ export default function Why() {
             viewport={{ once: true, amount: 0.2 }}
             className="mt-10 border-t-2 border-dashed border-ink/15"
           >
-            {feats.map(([ic, t, d], i) => (
+            {feats.map((f, i) => (
               <motion.div
-                key={t}
+                key={f.title}
                 variants={fadeUp}
                 className="group flex items-start gap-4 border-b-2 border-dashed border-ink/15 px-2 py-5 transition-colors hover:bg-white"
               >
                 <span className="mt-1 font-mono text-[11px] text-muted tnum">{String(i + 1).padStart(2, "0")}</span>
                 <span className="grid size-11 shrink-0 place-items-center border-2 border-ink/15 bg-white text-navy transition-colors group-hover:border-ink group-hover:bg-lime group-hover:text-ink">
-                  <Svg d={ic} className="size-5" />
+                  <Svg d={icons[i]} className="size-5" />
                 </span>
                 <div>
-                  <h3 className="font-bold">{t}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{d}</p>
+                  <h3 className="font-bold">{f.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{f.text}</p>
                 </div>
               </motion.div>
             ))}
           </motion.div>
 
           <Reveal className="mt-8">
-            <WaButton variant="dark">سول على أي حاجة فواتساب</WaButton>
+            <WaButton variant="dark">{t("why.cta")}</WaButton>
           </Reveal>
         </div>
       </div>

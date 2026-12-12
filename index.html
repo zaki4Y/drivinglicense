@@ -6,6 +6,18 @@
     <title>مربوح – مؤسسة تعليم السياقة | الرحمة، الدار البيضاء</title>
     <meta name="description" content="مؤسسة مربوح لتعليم السياقة بحي الرحمة، الدار البيضاء. رخصة السياقة، دروس نظرية وتطبيقية، وحجز مباشر عبر واتساب." />
     <meta name="theme-color" content="#11206A" />
+    <script>
+      // قبل الرسم: حدد اللغة والاتجاه باش ما يكونش فليك ديال AR/FR
+      (function () {
+        try {
+          var saved = localStorage.getItem("marbouh.lang");
+          var fromUrl = new URLSearchParams(location.search).get("lang");
+          var lang = fromUrl === "fr" || fromUrl === "ar" ? fromUrl : saved === "fr" ? "fr" : "ar";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

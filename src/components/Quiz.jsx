@@ -2,16 +2,13 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Tag, WaButton } from "./ui";
 import { waLink } from "../config";
-
-const Q = [
-  { q: "الضوء البرتقالي الثابت فالضوء ثلاثي الألوان كيعني:", o: ["زيد بسرعة قبل ما يولي حمر", "خاصك توقف، إلا إذا كان التوقف غادي يشكل خطر", "عندك الأولوية"], a: 1 },
-  { q: "السرعة القصوى داخل المدينة فالمغرب، إلا ما كانتش علامة أخرى:", o: ["40 كلم/س", "60 كلم/س", "80 كلم/س"], a: 1 },
-  { q: "استعمال الهاتف فاليد وانت كتسوق:", o: ["مسموح فالضوء الأحمر", "مسموح إلا كانت المكالمة قصيرة", "ممنوع"], a: 2 },
-];
+import { useLang } from "../i18n";
 
 const LETTERS = ["A", "B", "C"];
 
 export default function Quiz() {
+  const { t } = useLang();
+  const Q = t("quiz.questions");
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [picked, setPicked] = useState(null);
@@ -33,11 +30,9 @@ export default function Quiz() {
 
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
         <div>
-          <Tag dark n="05">اختبر راسك</Tag>
-          <h2 className="text-[clamp(28px,4vw,44px)] font-extrabold leading-[1.14] tracking-tight">واش واجد للامتحان النظري؟</h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/65">
-            جاوب على 3 أسئلة سريعة من قانون السير. وإلا بغيتي تتمرن على أسئلة بحال هادي، المكان ديالك عندنا.
-          </p>
+          <Tag dark n="05">{t("quiz.label")}</Tag>
+          <h2 className="text-[clamp(28px,4vw,44px)] font-extrabold leading-[1.14] tracking-tight">{t("quiz.title")}</h2>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/65">{t("quiz.lead")}</p>
         </div>
 
         {/* ورقة الامتحان */}
@@ -50,11 +45,11 @@ export default function Quiz() {
                 animate={{ scale: 1, opacity: 1, rotate: -8 }}
                 exit={{ scale: 1.2, opacity: 0 }}
                 transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                className={`absolute -top-4 left-6 z-10 border-[3px] px-3 py-1 text-sm font-black ${
+                className={`absolute -top-4 start-6 z-10 border-[3px] px-3 py-1 text-sm font-black ${
                   correct ? "border-ink bg-lime text-ink" : "border-red-600 bg-paper text-red-600"
                 }`}
               >
-                {correct ? "صحيح" : "خطأ"}
+                {correct ? t("quiz.correct") : t("quiz.wrong")}
               </motion.span>
             )}
           </AnimatePresence>
@@ -64,7 +59,7 @@ export default function Quiz() {
               EXAM / {String(Math.min(i + 1, Q.length)).padStart(2, "0")}
             </span>
             <span className="text-xs font-semibold text-muted">
-              النقطة: <span className="font-mono text-ink tnum">{score}</span>
+              {t("quiz.scoreLabel")} <span className="font-mono text-ink tnum">{score}</span>
             </span>
           </div>
 
@@ -85,15 +80,15 @@ export default function Quiz() {
               >
                 <p className="mb-5 text-xl font-bold leading-snug">{Q[i].q}</p>
                 <div className="grid gap-2.5">
-                  {Q[i].o.map((t, k) => {
+                  {Q[i].o.map((label, k) => {
                     const state = picked === null ? "" : k === Q[i].a ? "ok" : k === picked ? "no" : "dim";
                     return (
                       <motion.button
-                        key={t}
+                        key={label}
                         onClick={() => pick(k)}
                         whileHover={picked === null ? { x: -3 } : {}}
                         animate={state === "no" ? { x: [0, -7, 7, -4, 4, 0] } : {}}
-                        className={`flex min-h-12 items-center gap-3 border-2 px-4 py-3 text-right text-[15px] transition-colors ${
+                        className={`flex min-h-12 items-center gap-3 border-2 px-4 py-3 text-start text-[15px] transition-colors ${
                           state === "ok"
                             ? "border-ink bg-lime font-semibold text-ink"
                             : state === "no"
@@ -106,7 +101,7 @@ export default function Quiz() {
                         <span className="grid size-7 shrink-0 place-items-center border border-current font-mono text-[11px]">
                           {LETTERS[k]}
                         </span>
-                        {t}
+                        {label}
                       </motion.button>
                     );
                   })}
@@ -123,14 +118,14 @@ export default function Quiz() {
                   {score}
                   <span className="text-muted">/{Q.length}</span>
                 </motion.p>
-                <p className="mt-4 text-lg">{score === Q.length ? "ممتاز! باقي غير الرخصة" : "خاصك شوية تمرين، واحنا هنا لهادشي."}</p>
+                <p className="mt-4 text-lg">{score === Q.length ? t("quiz.perfect") : t("quiz.retryHint")}</p>
                 <div className="mt-7 flex flex-wrap justify-center gap-3">
-                  <WaButton href={waLink(`السلام عليكم، جاوبت فاختبار الموقع وجبت ${score}/${Q.length}. بغيت نسجل.`)}>سجل معانا</WaButton>
+                  <WaButton href={waLink(t("quiz.wa", { score, total: Q.length }))}>{t("quiz.cta")}</WaButton>
                   <button
                     onClick={reset}
                     className="rounded-[10px] border-2 border-ink/20 px-6 py-4 text-sm font-bold text-ink transition-colors hover:border-ink"
                   >
-                    عاود
+                    {t("quiz.retry")}
                   </button>
                 </div>
               </motion.div>

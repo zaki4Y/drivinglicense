@@ -3,18 +3,19 @@ import { motion, useScroll, useTransform, useMotionValue, useSpring } from "moti
 import icon from "../assets/icon-lime.webp";
 import { WaButton, Svg, Icon } from "./ui";
 import { SITE } from "../config";
+import { useLang } from "../i18n";
 
-const line1 = ["من", "أول", "درس"];
-const line2 = ["حتى", "الرخصة", "فيدك"];
-
-const badges = [
-  { t: "دروس نظرية", c: "top-[4%] right-0", d: 0 },
-  { t: "تطبيق فالطريق", c: "bottom-[10%] right-2", d: 1.2 },
-  { t: "نجاح من أول مرة", c: "top-[45%] left-0", d: 0.6 },
-];
+const badgePos = ["top-[4%] start-0", "bottom-[10%] start-2", "top-[45%] end-0"];
+const badgeDelay = [0, 1.2, 0.6];
 
 export default function Hero() {
+  const { t, lang, isAr } = useLang();
   const ref = useRef(null);
+  const line1 = t("hero.line1");
+  const line2 = t("hero.line2");
+  const highlight = t("hero.highlight");
+  const badges = t("hero.badges").map((label, i) => ({ t: label, c: badgePos[i], d: badgeDelay[i] }));
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const yImg = useTransform(scrollYProgress, [0, 1], [0, 130]);
   const yText = useTransform(scrollYProgress, [0, 1], [0, 60]);
@@ -54,16 +55,16 @@ export default function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-lime" />
             </span>
-            <span className="text-lime">التسجيل مفتوح</span>
+            <span className="text-lime">{t("hero.open")}</span>
             <span className="h-3 w-px bg-paper/25" />
-            <span className="text-paper/65">{SITE.address}</span>
+            <span className="text-paper/65">{SITE.address[lang]}</span>
           </motion.div>
 
           <h1 className="text-[clamp(32px,5.2vw,66px)] font-extrabold leading-[1.12] tracking-tight">
             {[line1, line2].map((line, li) => (
               <span key={li} className="flex flex-wrap gap-x-4">
                 {line.map((w, i) => (
-                  <span key={w} className={`relative inline-block ${w === "الرخصة" ? "text-lime" : ""}`}>
+                  <span key={w} className={`relative inline-block ${w === highlight ? "text-lime" : ""}`}>
                     <span className="block overflow-hidden pb-2">
                       <motion.span
                         initial={{ y: "118%" }}
@@ -74,8 +75,8 @@ export default function Hero() {
                         {w}
                       </motion.span>
                     </span>
-                    {w === "الرخصة" && (
-                      <svg viewBox="0 0 200 14" className="absolute -bottom-1 right-0 w-full" aria-hidden="true">
+                    {w === highlight && (
+                      <svg viewBox="0 0 200 14" className="absolute -bottom-1 start-0 w-full" aria-hidden="true">
                         <motion.path
                           d="M2 10 Q 100 -2 198 8"
                           fill="none"
@@ -100,7 +101,7 @@ export default function Hero() {
             transition={{ delay: 0.85 }}
             className="mt-7 max-w-xl text-lg leading-relaxed text-paper/70"
           >
-            {SITE.fullName} كترافقك خطوة بخطوة: دروس نظرية واضحة، تطبيق فالطريق مع مدربين صبورين، وتحضير جدّي باش تنجح من أول مرة.
+            {t("hero.lead", { name: SITE.fullName[lang] })}
           </motion.p>
 
           <motion.div
@@ -109,12 +110,12 @@ export default function Hero() {
             transition={{ delay: 0.95 }}
             className="mt-9 flex flex-wrap gap-3"
           >
-            <WaButton className="w-full justify-center sm:w-auto">احجز مكانك فواتساب</WaButton>
+            <WaButton className="w-full justify-center sm:w-auto">{t("hero.ctaBook")}</WaButton>
             <a
               href="#packs"
               className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] border-2 border-paper/25 px-7 py-4 text-[15px] font-bold transition-colors hover:border-lime hover:text-lime sm:w-auto"
             >
-              شوف العروض
+              {t("hero.ctaPacks")}
               <Svg d={Icon.arrow} className="size-4" />
             </a>
           </motion.div>
@@ -125,16 +126,16 @@ export default function Hero() {
             variants={{ show: { transition: { staggerChildren: 0.09, delayChildren: 1.05 } } }}
             className="mt-10 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-paper/65"
           >
-            {["مدربين معتمدين", "سيارات بفرامل مزدوجة", "أوقات مرنة"].map((t) => (
+            {t("hero.points").map((text) => (
               <motion.li
-                key={t}
+                key={text}
                 variants={{ hidden: { opacity: 0, x: 10 }, show: { opacity: 1, x: 0 } }}
                 className="flex items-center gap-2"
               >
                 <span className="grid size-5 place-items-center border border-lime bg-lime text-ink">
                   <Svg d={Icon.check} className="size-3" />
                 </span>
-                {t}
+                {text}
               </motion.li>
             ))}
           </motion.ul>
@@ -190,9 +191,9 @@ export default function Hero() {
       <div className="container-x relative">
         <div className="grid grid-cols-3 border-y-2 border-paper/12">
           {[
-            ["أصناف", "A · B · C", false],
-            ["المراحل", "05", false],
-            ["الأوقات", SITE.hours[0].time, true],
+            [t("hero.stats.categories"), "A · B · C", false],
+            [t("hero.stats.steps"), "05", false],
+            [t("hero.stats.hours"), SITE.hours[0].time[lang], true],
           ].map(([label, value, ltr], i) => (
             <div
               key={label}
@@ -201,7 +202,7 @@ export default function Hero() {
               <p className="text-[11px] font-medium text-paper/55">{label}</p>
               <p
                 dir={ltr ? "ltr" : undefined}
-                className={`mt-1 whitespace-nowrap font-mono text-[11px] font-semibold text-lime tnum sm:text-sm md:text-base ${ltr ? "text-right" : ""}`}
+                className={`mt-1 whitespace-nowrap font-mono text-[11px] font-semibold text-lime tnum sm:text-sm md:text-base ${ltr ? "text-start" : ""}`}
               >
                 {value}
               </p>
@@ -219,9 +220,9 @@ export default function Hero() {
         />
         {/* السيارات: وحدة كتجي من اليمين، وحدة من اليسار */}
         <motion.div
-          animate={{ x: [0, -2400] }}
+          animate={isAr ? { x: [0, -2400] } : { x: [0, 2400] }}
           transition={{ duration: 12, repeat: Infinity, ease: "linear", reduceMotion: false }}
-          className="absolute right-0 top-[calc(50%-38px)] z-10"
+          className="absolute start-0 top-[calc(50%-38px)] z-10"
         >
           <svg width="74" height="34" viewBox="0 0 74 34" aria-hidden="true">
             <rect x="2" y="10" width="70" height="16" rx="7" fill="var(--color-blue)" />
@@ -234,9 +235,9 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          animate={{ x: [-2400, 0] }}
+          animate={isAr ? { x: [-2400, 0] } : { x: [2400, 0] }}
           transition={{ duration: 13, repeat: Infinity, ease: "linear", reduceMotion: false }}
-          className="absolute right-0 top-[calc(50%+4px)] z-10"
+          className="absolute start-0 top-[calc(50%+4px)] z-10"
         >
           <svg width="74" height="34" viewBox="0 0 74 34" aria-hidden="true">
             <rect x="2" y="10" width="70" height="16" rx="7" fill="var(--color-paper)" />

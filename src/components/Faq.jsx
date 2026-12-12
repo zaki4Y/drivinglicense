@@ -1,16 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { SectionHead, WaButton, Reveal } from "./ui";
-
-const faqs = [
-  ["شنو هي الوثائق اللازمة للتسجيل؟", "البطاقة الوطنية، الصور، والشهادة الطبية. غادي نعطيوك اللائحة الكاملة والمحدثة نهار تجي للوكالة ونساعدوك فتكميل الملف."],
-  ["شحال كتاخد المدة باش نخرج بالرخصة؟", "كتختلف على حسب مواعيد الامتحان والوقت اللي عندك للحصص. غادي نعطيوك تقدير واضح نهار التسجيل."],
-  ["واش يمكن نخلص على دفعات؟", "نعم، كاينة إمكانية الأداء على دفعات. صيفط لينا فواتساب ونشرحو ليك الطريقة."],
-  ["ما عمري سقت، واش غادي نقدر؟", "أغلب المتعلمين ديالنا كيبداو من الصفر. المدرب كيبدا معاك خطوة بخطوة فبلاصة هادئة قبل ما تخرج للزحام."],
-  ["كيفاش نحجز؟", "ساهلة: ضغط على زر واتساب، صيفط لينا الاسم والخدمة والوقت اللي كيناسبك، ونردو عليك ونأكدو الحجز."],
-];
+import { useLang } from "../i18n";
 
 export default function Faq() {
+  const { t } = useLang();
+  const faqs = t("faq.items");
   const [open, setOpen] = useState(0);
   return (
     <section id="faq" className="bg-mist py-24 md:py-32">
@@ -18,31 +13,31 @@ export default function Faq() {
         <div>
           <SectionHead
             n="06"
-            label="أسئلة متكررة"
-            title="عندك سؤال؟"
-            lead="هادي أكثر الأسئلة اللي كتوصلنا. ما لقيتيش الجواب؟ صيفط لينا مباشرة."
+            label={t("faq.label")}
+            title={t("faq.title")}
+            lead={t("faq.lead")}
             className="mb-8"
           />
           <Reveal>
-            <WaButton variant="wa">سول فواتساب</WaButton>
+            <WaButton variant="wa">{t("faq.cta")}</WaButton>
           </Reveal>
         </div>
 
         <div className="border-t-2 border-ink/10">
-          {faqs.map(([q, a], i) => {
+          {faqs.map((item, i) => {
             const isOpen = open === i;
             return (
-              <Reveal key={q} delay={i * 0.04}>
+              <Reveal key={item.q} delay={i * 0.04}>
                 <div className={`border-b-2 transition-colors ${isOpen ? "border-ink/30" : "border-ink/10"}`}>
                   <button
                     onClick={() => setOpen(isOpen ? -1 : i)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center gap-4 py-5 text-right"
+                    className="flex w-full items-center gap-4 py-5 text-start"
                   >
                     <span className={`font-mono text-[11px] tnum transition-colors ${isOpen ? "text-ink" : "text-muted"}`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex-1 text-[17px] font-semibold leading-snug">{q}</span>
+                    <span className="flex-1 text-[17px] font-semibold leading-snug">{item.q}</span>
                     <span
                       className={`relative grid size-8 shrink-0 place-items-center border-2 transition-colors ${
                         isOpen ? "border-ink bg-lime text-ink" : "border-ink/20 bg-white text-ink"
@@ -61,7 +56,7 @@ export default function Faq() {
                         transition={{ duration: 0.28 }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-6 pr-9 leading-relaxed text-muted">{a}</p>
+                        <p className="pb-6 pe-9 leading-relaxed text-muted">{item.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

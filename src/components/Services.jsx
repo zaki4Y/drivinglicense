@@ -1,27 +1,30 @@
 import { motion } from "motion/react";
 import { SectionHead, Svg, Icon, fadeUp, stagger } from "./ui";
 import { waLink } from "../config";
+import { useLang } from "../i18n";
 
-const items = [
-  { k: "B", title: "رخصة السيارة", text: "الصنف الأكثر طلبا. تكوين نظري وتطبيقي كامل حتى نهار الامتحان، فسيارات حديثة ومريحة.", feature: true },
-  { k: "A", title: "رخصة الدراجة النارية", text: "التحكم، التوازن، والسياقة الآمنة فالمدينة مع مدرب مختص." },
-  { k: "C", title: "الوزن الثقيل", text: "تكوين للأصناف المهنية حسب الشروط القانونية لكل صنف." },
-  { i: Icon.book, title: "تعليم قانون السير", text: "حصص منظمة وسلاسل تمارين على نفس طريقة الامتحان النظري، مع شرح كل جواب." },
-  { i: Icon.road, title: "الطريق السيار", text: "للي عندو الرخصة وبغا يتعلم الدخول، التجاوز والخروج بلا خوف." },
-  { i: Icon.refresh, title: "حصص التقوية", text: "بعدتي على السياقة؟ حصص مرنة باش ترجع الثقة: الركن، الزحام، والمدارات." },
+// الأيقونة/الرمز/اللون ديال كل خدمة — النصوص كتجي من locales
+const meta = [
+  { k: "B", feature: true, span: "sm:col-span-2" },
+  { k: "A" },
+  { k: "C" },
+  { i: Icon.book },
+  { i: Icon.road },
+  { i: Icon.refresh, span: "sm:col-span-2" },
 ];
 
-const spans = ["sm:col-span-2", "", "", "", "", "sm:col-span-2"];
-
 export default function Services() {
+  const { t, isAr } = useLang();
+  const items = t("services.items");
+
   return (
     <section id="services" className="relative py-24 md:py-32">
       <div className="container-x">
         <SectionHead
           n="01"
-          label="الخدمات ديالنا"
-          title="رخصة لكل حاجة"
-          lead="سواء بغيتي رخصة السيارة، الدراجة النارية، ولا غير ترجع الثقة فراسك فالطريق، عندنا التكوين اللي يناسبك."
+          label={t("services.label")}
+          title={t("services.title")}
+          lead={t("services.lead")}
           className="mb-14"
         />
 
@@ -32,51 +35,59 @@ export default function Services() {
           viewport={{ once: true, amount: 0.15 }}
           className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {items.map((s, i) => (
-            <motion.a
-              key={s.title}
-              href={waLink(`السلام عليكم، بغيت معلومات على: ${s.title}`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              variants={fadeUp}
-              whileHover={{ y: -5 }}
-              className={`group relative flex flex-col overflow-hidden border-2 p-7 transition-shadow duration-300 md:p-8 ${spans[i]} ${
-                s.feature
-                  ? "border-ink bg-navy text-paper shadow-[6px_6px_0_0_var(--color-lime)] hover:shadow-[9px_9px_0_0_var(--color-lime)]"
-                  : "border-ink/15 bg-white hover:border-ink hover:shadow-[6px_6px_0_0_var(--color-navy)]"
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute -bottom-9 -left-2 font-mono text-[120px] font-semibold leading-none opacity-[.055] ${
-                  s.feature ? "text-paper" : "text-navy"
+          {items.map((s, i) => {
+            const m = meta[i];
+            return (
+              <motion.a
+                key={s.title}
+                href={waLink(t("services.wa", { title: s.title }))}
+                target="_blank"
+                rel="noopener noreferrer"
+                variants={fadeUp}
+                whileHover={{ y: -5 }}
+                className={`group relative flex flex-col overflow-hidden border-2 p-7 transition-shadow duration-300 md:p-8 ${m.span || ""} ${
+                  m.feature
+                    ? "border-ink bg-navy text-paper shadow-[6px_6px_0_0_var(--color-lime)] hover:shadow-[9px_9px_0_0_var(--color-lime)]"
+                    : "border-ink/15 bg-white hover:border-ink hover:shadow-[6px_6px_0_0_var(--color-navy)]"
                 }`}
               >
-                {s.k || String(i + 1).padStart(2, "0")}
-              </span>
-
-              <div className="mb-7 flex items-start justify-between gap-4">
                 <span
-                  className={`grid size-14 place-items-center border-2 text-2xl font-black ${
-                    s.feature ? "border-ink bg-lime text-ink" : "border-ink bg-ink text-lime"
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -bottom-9 -start-2 font-mono text-[120px] font-semibold leading-none opacity-[.055] ${
+                    m.feature ? "text-paper" : "text-navy"
                   }`}
                 >
-                  {s.k ? s.k : <Svg d={s.i} className="size-6" />}
+                  {m.k || String(i + 1).padStart(2, "0")}
                 </span>
-                <span className={`font-mono text-[10px] tnum ${s.feature ? "text-paper/40" : "text-muted"}`}>
-                  SVC/{String(i + 1).padStart(2, "0")}
+
+                <div className="mb-7 flex items-start justify-between gap-4">
+                  <span
+                    className={`grid size-14 place-items-center border-2 text-2xl font-black ${
+                      m.feature ? "border-ink bg-lime text-ink" : "border-ink bg-ink text-lime"
+                    }`}
+                  >
+                    {m.k ? m.k : <Svg d={m.i} className="size-6" />}
+                  </span>
+                  <span className={`font-mono text-[10px] tnum ${m.feature ? "text-paper/40" : "text-muted"}`}>
+                    SVC/{String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h3 className="mb-2 text-xl font-bold">{s.title}</h3>
+                <p className={`flex-1 text-[15px] leading-relaxed ${m.feature ? "text-paper/70" : "text-muted"}`}>{s.text}</p>
+
+                <span className={`mt-6 inline-flex items-center gap-2 text-sm font-bold ${m.feature ? "text-lime" : "text-navy"}`}>
+                  {t("services.cta")}
+                  <Svg
+                    d={Icon.arrow}
+                    className={`size-4 transition-transform duration-300 ${
+                      isAr ? "group-hover:-translate-x-1.5" : "rotate-180 group-hover:translate-x-1.5"
+                    }`}
+                  />
                 </span>
-              </div>
-
-              <h3 className="mb-2 text-xl font-bold">{s.title}</h3>
-              <p className={`flex-1 text-[15px] leading-relaxed ${s.feature ? "text-paper/70" : "text-muted"}`}>{s.text}</p>
-
-              <span className={`mt-6 inline-flex items-center gap-2 text-sm font-bold ${s.feature ? "text-lime" : "text-navy"}`}>
-                سول فواتساب
-                <Svg d={Icon.arrow} className="size-4 transition-transform duration-300 group-hover:-translate-x-1.5" />
-              </span>
-            </motion.a>
-          ))}
+              </motion.a>
+            );
+          })}
         </motion.div>
       </div>
     </section>
