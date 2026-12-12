@@ -7,7 +7,7 @@ import { useLang } from "../i18n";
 const icons = [Icon.star, Icon.cal, Icon.car, Icon.pin];
 
 export default function Why() {
-  const { t } = useLang();
+  const { t, isAr } = useLang();
   const feats = t("why.features");
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -19,13 +19,31 @@ export default function Why() {
         {/* لوحة الشعار */}
         <Reveal className="relative">
           <div className="sign-cut bg-ink p-[3px] shadow-[8px_8px_0_0_var(--color-navy)]">
-            <div className="sign-cut relative aspect-square overflow-hidden bg-lime">
+            <div className={`sign-cut relative aspect-square overflow-hidden bg-lime${isAr ? "" : " flex flex-col"}`}>
               <div className="absolute inset-x-0 top-0 h-3 text-ink/25 hazard" />
               <div className="halftone absolute inset-0 text-navy" />
-              <motion.div style={{ rotate }} className="absolute inset-0 grid place-items-center">
-                <img src={icon} alt="" className="w-[52%]" />
+              {/* AR: الشعار فالنص والكتابة فوقو. FR: النص أطول، donc flex باش الشعار ياخد البلاصة اللي بقات */}
+              <motion.div
+                style={{ rotate }}
+                className={
+                  isAr
+                    ? "absolute inset-0 grid place-items-center"
+                    : "relative grid min-h-0 flex-1 place-items-center p-5 pb-2"
+                }
+              >
+                <img
+                  src={icon}
+                  alt=""
+                  className={isAr ? "w-[52%]" : "max-h-full w-[52%] object-contain"}
+                />
               </motion.div>
-              <div className="absolute inset-x-4 bottom-4 border-2 border-ink bg-navy p-4 text-paper md:inset-x-5 md:bottom-5">
+              <div
+                className={
+                  isAr
+                    ? "absolute inset-x-4 bottom-4 border-2 border-ink bg-navy p-4 text-paper md:inset-x-5 md:bottom-5"
+                    : "mx-4 mb-4 border-2 border-ink bg-navy p-4 text-paper md:mx-5 md:mb-5"
+                }
+              >
                 <p className="text-[15px] leading-relaxed">
                   {t("why.quoteA")}
                   <b className="text-lime">{t("why.quoteStrong")}</b>
