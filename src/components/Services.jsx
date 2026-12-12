@@ -39,7 +39,8 @@ export default function Services() {
             const m = meta[i];
             return (
               <motion.a
-                key={s.title}
+                /* key = index: العنوان كيتبدل مع اللغة، وkey بالنص كيعاود يركّب العنصر مخبّي */
+                key={i}
                 href={waLink(t("services.wa", { title: s.title }))}
                 target="_blank"
                 rel="noopener noreferrer"

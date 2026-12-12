@@ -64,7 +64,8 @@ export default function Why() {
           >
             {feats.map((f, i) => (
               <motion.div
-                key={f.title}
+                /* key = index، ماشي النص: النص كيتبدل مع اللغة وهاد الشي كيعاود يركّب العنصر مخبّي (opacity 0) */
+                key={i}
                 variants={fadeUp}
                 className="group flex items-start gap-4 border-b-2 border-dashed border-ink/15 px-2 py-5 transition-colors hover:bg-white"
               >

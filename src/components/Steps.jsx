@@ -39,7 +39,7 @@ export default function Steps() {
             className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6"
           >
             {steps.map((s, i) => (
-              <motion.li key={s.title} variants={fadeUp} className="relative">
+              <motion.li key={i} variants={fadeUp} className="relative">
                 <div className="relative z-10 mb-6 grid size-16 place-items-center border-2 border-lime bg-ink font-mono text-xl font-semibold text-lime tnum">
                   {String(i + 1).padStart(2, "0")}
                 </div>
