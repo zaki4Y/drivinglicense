@@ -47,6 +47,17 @@ export default function Navbar() {
   const { scrollY, scrollYProgress } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 30));
 
+  /* سكرول بالجافاسكريبت: href الناتيف ما كيديرش والو ملي الـhash كيبقى هو هو (Chrome/Android) */
+  const go = (e, href) => {
+    e.preventDefault();
+    setOpen(false);
+    const id = href.slice(1);
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", href);
+    });
+  };
+
   useEffect(() => {
     const ids = links.map(([href]) => href.slice(1));
     const onScroll = () => {
@@ -75,7 +86,7 @@ export default function Navbar() {
     >
       <div className={`transition-colors duration-300 ${scrolled || open ? "bg-ink" : "bg-transparent"}`}>
         <div className="container-x flex h-20 items-center justify-between gap-6">
-          <a href="#top" aria-label="مربوح" className="shrink-0">
+          <a href="#top" onClick={(e) => go(e, "#top")} aria-label="مربوح" className="shrink-0">
             <img src={logo} alt="مربوح – مؤسسة تعليم السياقة" className="h-9 w-auto md:h-10" />
           </a>
 
@@ -87,6 +98,7 @@ export default function Navbar() {
                   <li key={href}>
                     <a
                       href={href}
+                      onClick={(e) => go(e, href)}
                       aria-current={isActive ? "true" : undefined}
                       className={`group relative flex items-center gap-2 py-2 font-semibold transition-colors ${
                         isAr ? "text-[15px]" : "text-[14px] xl:text-[15px]"
@@ -159,7 +171,7 @@ export default function Navbar() {
                   transition={{ delay: 0.04 * i }}
                 >
                   <a
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => go(e, href)}
                     href={href}
                     className="flex items-center gap-3 border-b-2 border-paper/10 py-4 text-lg font-semibold text-paper transition-colors hover:text-lime"
                   >
