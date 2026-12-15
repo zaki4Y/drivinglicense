@@ -138,6 +138,9 @@ const fr = {
     title: "Qui va vous former ?",
     lead: "L'équipe qui vous accompagne à chaque séance, du premier démarrage jusqu'au jour de l'examen.",
     exp: "{years} d'expérience",
+    prev: "Profil précédent",
+    next: "Profil suivant",
+    goto: "Afficher le profil de {name}",
   },
 
   packs: {
