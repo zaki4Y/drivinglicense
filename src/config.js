@@ -4,6 +4,8 @@
 // =============================================================
 
 import moniteur from "./assets/Jpeg/moniteur.jpeg";
+import abderrahim from "./assets/Jpeg/ab.jpeg";
+import halima from "./assets/Jpeg/hl.jpeg";
 
 export const SITE = {
   name: "مربوح",
@@ -87,6 +89,38 @@ export const TRAINERS = [
       fr: "J'accompagne les élèves de la première séance jusqu'à l'examen pratique, avec patience et sans pression.",
     },
     photo: moniteur,
+  },
+  {
+    id: "abderrahim",
+    name: "Abderrahim",
+    role: { ar: "مونيتور", fr: "Moniteur" },
+    category: "A",
+    years: { ar: "عدة سنين", fr: "plusieurs années" },
+    tags: {
+      ar: ["الدراجات النارية", "الركن والمناورات"],
+      fr: ["Motos", "Créneau et manœuvres"],
+    },
+    bio: {
+      ar: "كنعلم السياقة ديال الدراجات النارية خطوة بخطوة، من أول توازن حتى الامتحان، بالصبر وبلا ضغط.",
+      fr: "J'apprends la conduite moto pas à pas, du premier équilibre jusqu'à l'examen, avec patience et sans pression.",
+    },
+    photo: abderrahim,
+  },
+  {
+    id: "halima",
+    name: "Halima",
+    role: { ar: "أستاذة", fr: "Monitrice" },
+    category: "B",
+    years: { ar: "عدة سنين", fr: "plusieurs années" },
+    tags: {
+      ar: ["السياقة الحضرية", "التحضير للامتحان"],
+      fr: ["Conduite en ville", "Préparation à l'examen"],
+    },
+    bio: {
+      ar: "كنرافق المتعلمين فكل مراحل التكوين، من الدروس النظرية حتى الامتحان التطبيقي، بأسلوب واضح ومطمئن.",
+      fr: "J'accompagne les élèves à chaque étape de la formation, des cours théoriques jusqu'à l'examen pratique, avec une méthode claire et rassurante.",
+    },
+    photo: halima,
   },
 ];
 
