@@ -8,13 +8,29 @@
     <meta name="theme-color" content="#11206A" />
     <script>
       // قبل الرسم: حدد اللغة والاتجاه باش ما يكونش فليك ديال AR/FR
+      // نفس المنطق: /fr prefix → fr، /blog → ar، ثم ?lang=، ثم localStorage["marbouh.lang"]
       (function () {
         try {
+          var path = location.pathname.replace(/\/+$/, "") || "/";
+          if (path === "/index.html") path = "/";
+          var params = new URLSearchParams(location.search);
+          var fromUrl = params.get("lang");
           var saved = localStorage.getItem("marbouh.lang");
-          var fromUrl = new URLSearchParams(location.search).get("lang");
-          var lang = fromUrl === "fr" || fromUrl === "ar" ? fromUrl : saved === "fr" ? "fr" : "ar";
+          var lang;
+          if (path === "/fr" || path.indexOf("/fr/") === 0) lang = "fr";
+          else if (path === "/blog" || path.indexOf("/blog/") === 0) lang = "ar";
+          else if (fromUrl === "fr" || fromUrl === "ar") lang = fromUrl;
+          else lang = saved === "fr" ? "fr" : "ar";
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+          // الرئيسية بـ FR: نوجهو لـ /fr (صفحة prerender) إلا كان ?lang=fr ولا لغة محفوظة
+          if (path === "/" && lang === "fr") {
+            location.replace("/fr" + (location.hash || ""));
+          } else if (path === "/" && params.has("lang")) {
+            params.delete("lang");
+            var qs = params.toString();
+            history.replaceState(null, "", "/" + (qs ? "?" + qs : "") + (location.hash || ""));
+          }
         } catch (e) {}
       })();
     </script>
@@ -22,6 +38,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <noscript>
+      <style>
+        [style*="opacity:0"], [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+    <!--app-head-->
   </head>
   <body>
     <div id="root"></div>

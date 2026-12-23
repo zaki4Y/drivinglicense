@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/
 import logo from "../assets/logo-white.webp";
 import { WaButton } from "./ui";
 import { useLang } from "../i18n";
+import { useRouter } from "../router";
 
 const links = [
   ["#services", "nav.services"],
@@ -10,6 +11,7 @@ const links = [
   ["#formateurs", "nav.trainers"],
   ["#packs", "nav.packs"],
   ["#quiz", "nav.quiz"],
+  ["#blog", "nav.blog"],
   ["#location", "nav.location"],
 ];
 
@@ -40,7 +42,8 @@ export function LangSwitch({ className = "" }) {
 }
 
 export default function Navbar() {
-  const { t, isAr } = useLang();
+  const { t, lang, isAr } = useLang();
+  const { route, navigate } = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -51,6 +54,16 @@ export default function Navbar() {
   const go = (e, href) => {
     e.preventDefault();
     setOpen(false);
+    /* من صفحة مقال: رجع للصفحة الرئيسية ومن بعد سكرولي للقسم */
+    if (route.name !== "home") {
+      navigate((lang === "fr" ? "/fr" : "/") + (href === "#top" ? "" : href));
+      return;
+    }
+    if (href === "#top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      return;
+    }
     const id = href.slice(1);
     requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -59,6 +72,10 @@ export default function Navbar() {
   };
 
   useEffect(() => {
+    if (route.name !== "home") {
+      setActive("");
+      return;
+    }
     const ids = links.map(([href]) => href.slice(1));
     const onScroll = () => {
       if (window.scrollY < 120) {
@@ -75,7 +92,7 @@ export default function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [route.name]);
 
   return (
     <motion.header

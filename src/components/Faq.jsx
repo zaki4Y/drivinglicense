@@ -12,7 +12,7 @@ export default function Faq() {
       <div className="container-x grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
         <div>
           <SectionHead
-            n="06"
+            n="07"
             label={t("faq.label")}
             title={t("faq.title")}
             lead={t("faq.lead")}

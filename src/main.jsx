@@ -1,16 +1,24 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { MotionConfig } from "motion/react";
 import { LangProvider } from "./i18n";
+import { RouterProvider } from "./router";
 import App from "./App.jsx";
 import "./index.css";
 
-createRoot(document.getElementById("root")).render(
+const tree = (
   <StrictMode>
     <MotionConfig reducedMotion="never">
-      <LangProvider>
-        <App />
-      </LangProvider>
+      <RouterProvider>
+        <LangProvider>
+          <App />
+        </LangProvider>
+      </RouterProvider>
     </MotionConfig>
   </StrictMode>
 );
+
+const rootEl = document.getElementById("root");
+/* Prerendered pages have HTML inside #root: hydrate them. Dev server: mount fresh. */
+if (rootEl.hasChildNodes()) hydrateRoot(rootEl, tree);
+else createRoot(rootEl).render(tree);

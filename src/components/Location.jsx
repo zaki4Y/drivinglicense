@@ -25,7 +25,7 @@ export default function Location() {
       <div className="container-x relative">
         <SectionHead
           dark
-          n="07"
+          n="08"
           label={t("location.label")}
           title={
             <>
