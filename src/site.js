@@ -9,4 +9,4 @@ const fromVite =
 const fromNode =
   typeof process !== "undefined" && process.env ? process.env.VITE_SITE_URL : "";
 
-export const SITE_URL = String(fromVite || fromNode || "https://marbouh.ma").replace(/\/+$/, "");
+export const SITE_URL = String(fromVite || fromNode || "https://autoecolemarbouh.org").replace(/\/+$/, "");
