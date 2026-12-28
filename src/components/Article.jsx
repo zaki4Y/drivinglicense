@@ -3,7 +3,8 @@ import { motion } from "motion/react";
 import Navbar from "./Navbar";
 import { Footer, WhatsAppCTA } from "./Footer";
 import BlogCover from "./BlogCover";
-import { PostCard, PostMeta } from "./Blog";
+import { PostCard } from "./Blog";
+import NotFoundPage from "./NotFound";
 import { Svg, Icon, WaButton, stagger } from "./ui";
 import { waLink } from "../config";
 import { useLang } from "../i18n";
@@ -199,31 +200,6 @@ function ArticleFaq({ items }) {
         })}
       </div>
     </section>
-  );
-}
-
-export function NotFoundPage() {
-  const { t, lang, isAr } = useLang();
-  return (
-    <>
-      <Navbar />
-      <main className="flex min-h-[70vh] items-center bg-paper py-32">
-        <div className="container-x text-center">
-          <span className="font-mono text-6xl font-bold text-ink/15 tnum">404</span>
-          <h1 className="mt-4 text-[clamp(28px,4vw,42px)] font-extrabold tracking-tight">{t("blog.notFoundTitle")}</h1>
-          <p className="mx-auto mt-4 max-w-md leading-relaxed text-muted">{t("blog.notFoundText")}</p>
-          <Link
-            to={homePath(lang)}
-            className="mt-8 inline-flex items-center gap-2 rounded-[10px] border-2 border-ink bg-lime px-6 py-3.5 font-bold text-ink shadow-[5px_5px_0_0_var(--color-ink)] transition-shadow hover:shadow-[7px_7px_0_0_var(--color-ink)]"
-          >
-            <Svg d={Icon.arrow} className={`size-4 ${isAr ? "" : "rotate-180"}`} />
-            {t("blog.back")}
-          </Link>
-        </div>
-      </main>
-      <Footer />
-      <WhatsAppCTA />
-    </>
   );
 }
 

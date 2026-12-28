@@ -12,7 +12,8 @@ export function parseRoute(pathname) {
   if (m) return { name: "article", lang: "ar", slug: m[1], path };
   m = path.match(/^\/fr\/blog\/([^/]+)$/);
   if (m) return { name: "article", lang: "fr", slug: m[1], path };
-  return { name: "notFound", lang: "ar", slug: null, path };
+  const lang = path === "/fr" || path.startsWith("/fr/") ? "fr" : "ar";
+  return { name: "notFound", lang, slug: null, path };
 }
 
 /* Anchor under the viewport top (a section id + offset) so a language switch keeps the same spot */

@@ -12,7 +12,8 @@ import Quiz from "./components/Quiz";
 import Blog from "./components/Blog";
 import Faq from "./components/Faq";
 import Location from "./components/Location";
-import ArticlePage, { NotFoundPage } from "./components/Article";
+import ArticlePage from "./components/Article";
+import NotFoundPage from "./components/NotFound";
 import { Footer, WhatsAppCTA } from "./components/Footer";
 
 function Home() {

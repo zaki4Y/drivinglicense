@@ -101,12 +101,14 @@ export function buildSeo(route) {
     };
   }
 
+  const lang = route.path && route.path.startsWith("/fr") ? "fr" : "ar";
+  const nf = DICT[lang].notFound;
   return {
-    title: "Page introuvable | Auto-école Marbouh",
-    description: "",
+    title: nf.seoTitle,
+    description: nf.seoDescription,
     canonical: "",
     alternates: null,
-    locale: "ar_MA",
+    locale: lang === "fr" ? "fr_FR" : "ar_MA",
     type: "website",
     noindex: true,
     jsonLd: [],

@@ -35,8 +35,8 @@ export function detectLang(pathname, search) {
 
 export function LangProvider({ children }) {
   const { route, navigate } = useRouter();
-  /* Explicit routes (/fr, /blog, /fr/blog) fix the language; root uses the state */
-  const routeLang = route.name === "home" || route.name === "article" ? route.lang : null;
+  /* Every route carries its language (/fr... -> fr, else ar) so SSR and client agree */
+  const routeLang = route.lang;
   const [langState, setLangState] = useState(() =>
     typeof window === "undefined" ? "ar" : detectLang(window.location.pathname, window.location.search)
   );
@@ -74,8 +74,11 @@ export function LangProvider({ children }) {
         if (current.name === "home") to = code === "fr" ? "/fr" : "/";
         else if (current.name === "article") {
           to = code === "fr" ? `/fr/blog/${current.slug}` : `/blog/${current.slug}`;
+        } else if (current.name === "notFound") {
+          const bare = current.path.replace(/^\/fr(?=\/|$)/, "") || "/";
+          to = code === "fr" ? (bare === "/" ? "/fr" : `/fr${bare}`) : bare;
         }
-        if (to) navigate(to + window.location.hash, { keepScroll: true });
+        if (to && to !== window.location.pathname) navigate(to + window.location.hash, { keepScroll: true });
       },
       t: (path, vars) => {
         const found = getByPath(dict, path);

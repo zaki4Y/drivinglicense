@@ -209,8 +209,21 @@ const fr = {
       examens: "Examens",
     },
     months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
-    notFoundTitle: "Article introuvable",
-    notFoundText: "Le lien a peut-être changé ou l'article a été retiré. Revenez au blog pour découvrir les autres sujets.",
+  },
+
+  notFound: {
+    tag: "Erreur 404",
+    title: "Vous vous êtes trompé de route",
+    text: "Cette page n'existe pas ou a été déplacée. Revenez à l'accueil ou jetez un œil à nos articles.",
+    home: "Retour à l'accueil",
+    blog: "Voir le blog",
+    wa: "Un doute ? Écrivez-nous",
+    quickTitle: "Aller directement à",
+    articlesTitle: "À lire pendant que vous êtes là",
+    sign: "Sortie 404",
+    barrier: "Route barrée",
+    seoTitle: "Page introuvable (404) | Auto-école Marbouh",
+    seoDescription: "Cette page n'existe pas ou a été déplacée. Revenez à l'accueil de l'auto-école Marbouh.",
   },
 
   faq: {

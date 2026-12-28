@@ -59,6 +59,21 @@ for (const route of routes) {
   console.log(`  prerendered ${route} -> ${path.relative(root, file)}`);
 }
 
+/* ---------- 404.html (Vercel custom 404, not in sitemap) ----------
+   Vercel serves this same file for every unknown URL (/xyz and /fr/xyz alike),
+   so #root stays empty and the client mounts the page in the right language
+   (AR or FR) instead of hydrating a mismatched AR render on /fr/... paths. */
+{
+  const { head } = render("/404");
+  let page = base.replace(
+    /<html\s+lang="[^"]*"\s+dir="[^"]*">/i,
+    `<html lang="ar" dir="rtl">`
+  );
+  page = injectHead(page, head);
+  fs.writeFileSync(path.join(dist, "404.html"), page);
+  console.log("  prerendered 404 -> dist/404.html (client-rendered, noindex)");
+}
+
 /* ---------- sitemap.xml ---------- */
 const escXml = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
